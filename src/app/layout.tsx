@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { Archivo } from "next/font/google";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import "./globals.css";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "FUTURAS ESTRELAS — Academia de Futebol em Luanda",
+    template: "%s | FUTURAS ESTRELAS",
+  },
+  description:
+    "Academia de futebol em Cacuaco, Luanda. Formamos campeões, com disciplina, sonhos e futuro. Mais que uma Academia, um caminho para o futuro.",
+  keywords: [
+    "academia de futebol em Luanda",
+    "formação de futebol em Angola",
+    "academia de futebol Cacuaco",
+    "formação de jovens futebolistas",
+    "Futuras Estrelas",
+  ],
+  openGraph: {
+    title: "FUTURAS ESTRELAS — Academia de Futebol",
+    description:
+      "Formamos campeões, com disciplina, sonhos e futuro. Academia de futebol em Cacuaco, Luanda.",
+    locale: "pt_AO",
+    type: "website",
+    siteName: "FUTURAS ESTRELAS",
+  },
+  robots: { index: true, follow: true },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="pt" className={`${archivo.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

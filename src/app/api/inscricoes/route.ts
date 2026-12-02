@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDb } from "@/lib/db";
+import { saveInscricao } from "@/lib/db";
 import { calcIdade, formatPhone, inscricaoSchema } from "@/lib/schema";
 
 export async function POST(request: Request) {
@@ -36,24 +36,11 @@ export async function POST(request: Request) {
   }
 
   try {
-    const db = getDb();
-    db.prepare(
-      `INSERT INTO inscricoes
-        (nome_atleta, data_nascimento, idade, sexo, nome_encarregado,
-         telefone, email, experiencia, posicao, observacoes)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    ).run(
-      data.nomeAtleta,
-      data.dataNascimento,
+    await saveInscricao({
+      ...data,
+      telefone: formatPhone(data.telefone),
       idade,
-      data.sexo,
-      data.nomeEncarregado,
-      formatPhone(data.telefone),
-      data.email || null,
-      data.experiencia || null,
-      data.posicao || null,
-      data.observacoes || null,
-    );
+    });
 
     return NextResponse.json({ ok: true });
   } catch {

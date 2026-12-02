@@ -12,7 +12,10 @@ const archivo = Archivo({
   display: "swap",
 });
 
+const siteUrl = process.env.SITE_URL || "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "FUTURAS ESTRELAS — Academia de Futebol em Luanda",
     template: "%s | FUTURAS ESTRELAS",

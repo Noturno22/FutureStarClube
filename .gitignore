@@ -48,3 +48,10 @@ next-env.d.ts
 
 # qa screenshots
 /scripts/qa/
+
+.vercel
+.env*
+.neon
+
+# playwright debug artefacts
+.playwright-mcp/

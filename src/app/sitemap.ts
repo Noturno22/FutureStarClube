@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/academia",
     "/eventos",
     "/galeria",
+    "/donativos",
     "/contato",
     "/inscricao",
   ];

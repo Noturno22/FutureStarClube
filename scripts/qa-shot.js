@@ -54,13 +54,25 @@ async function ready(page) {
   const overflowM = await mob.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
 
   // Páginas
-  for (const p of ["/sobre", "/academia", "/eventos", "/galeria", "/contato", "/inscricao"]) {
+  for (const p of ["/sobre", "/academia", "/eventos", "/galeria", "/donativos", "/contato", "/inscricao"]) {
     const pg = await browser.newPage({ viewport: { width: 1672, height: 941 } });
     listen(pg);
     await pg.goto(`http://localhost:3000${p}`, { waitUntil: "networkidle" });
     await ready(pg);
     await pg.screenshot({ path: path.join(out, `page${p.replace(/\//g, "-")}.png`) });
     await pg.close();
+  }
+
+  // Donativos mobile
+  {
+    const pg = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    listen(pg);
+    await pg.goto("http://localhost:3000/donativos", { waitUntil: "networkidle" });
+    await ready(pg);
+    await pg.screenshot({ path: path.join(out, "page-donativos-mobile.png"), fullPage: true });
+    const ov = await pg.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    await pg.close();
+    if (ov) errors.push("overflow donativos mobile");
   }
 
   // Teste API

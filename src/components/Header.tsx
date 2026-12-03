@@ -12,6 +12,7 @@ const links = [
   { href: "/academia", label: "Academia" },
   { href: "/eventos", label: "Eventos" },
   { href: "/galeria", label: "Galeria" },
+  { href: "/donativos", label: "Donativos" },
   { href: "/contato", label: "Contato" },
 ];
 

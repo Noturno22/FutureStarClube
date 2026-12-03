@@ -1,6 +1,27 @@
 # Progresso — FUTURAS ESTRELAS (retomar sessão)
 
-Estado: **ronda QA desktop+mobile CONCLUÍDA — comparação visual ✓, formulário testado ✓, páginas secundárias ✓, `stadium.jpg` reparado ✓. Secção Programação (19/12/26) adicionada a `/eventos` ✓. Só falta domínio (SITE_URL/WHATSAPP_NUMBER).**
+Estado: **Rota `/donativos` criada e verificada (lint/tsc/build/qa-shot ✓, screenshots desktop+mobile ✓) + zoom em faixas RESOLVIDO. Trabalho por commitar. Só falta domínio (SITE_URL/WHATSAPP_NUMBER) + dados de donativo (DONATION_IBAN/HOLDER/PAYPAL).**
+
+## Sessão atual: página `/donativos` + correção de zoom
+- **Zoom em faixas** (resolvido, ver secção abaixo) + **página nova `/donativos`**:
+  - `src/app/donativos/page.tsx`: PageHero, 4 cards "Onde vai o teu apoio", secção "Como doar" (Transferência/Multicaixa com IBAN, PayPal, WhatsApp) + banner "ajudar sem dinheiro". Dados via env: `DONATION_IBAN`, `DONATION_HOLDER`, `DONATION_PAYPAL`, `WHATSAPP_NUMBER` — sem env, mostra fallbacks "em breve" (não inventar dados).
+  - `src/components/CopyButton.tsx`: botão copiar IBAN (clipboard API + estado "Copiado" 2s).
+  - Links: Header nav + `sitemap.ts` com `/donativos`.
+  - `.env.example` já documenta as 3 variáveis DONATION_*.
+  - Tweak `ValuesBar`: fonte dos títulos `clamp(9.5px,1.7cqw,13px)` (estavam grandes).
+  - `scripts/qa-shot.js`: `/donativos` no loop de páginas + captura mobile fullPage com check de overflow.
+- **Verificações**: `npm run lint` ✓, `npx tsc --noEmit` ✓, `npm run build` ✓ (15 rotas), `node scripts/qa-shot.js` → tudo false/ok/[] ✓; servidor reiniciado após rebuild.
+- **Screenshots** `page-donativos.png` (1672) e `page-donativos-mobile.png` (390 fullPage): nav ativa, grid 2-col desktop, fallbacks "em breve" visíveis, footer 1 linha mobile, sem overflow.
+
+## Sessão atual: site "muito ampliado" só ficava bem a 80% de zoom
+- **Causa**: design afinado para viewport 1672×941 (referência `UI Landing Page.png`); em portátil 1366×768 a 100% tudo ficava grande/desproporcionado.
+- **Solução aplicada** em `src/app/globals.css` (depois do `html { scroll-behavior }`): `zoom` do documento em **faixas de media query** só para desktop `min-width: 1024px`:
+  - 1024–1123 → 0.65 · 1124–1223 → 0.70 · 1224–1323 → 0.75 · **1324–1423 → 0.81 (1366)** · 1424–1523 → 0.87 · 1524–1623 → 0.93 · 1624–1671 → 0.97 · ≥1672 → 1 (natural).
+- **Alternativa testada e rejeitada**: `zoom: calc(100vw / 1672px)` funciona no Chromium mas não foi validada em Firefox/WebKit (binários Playwright não instalados) — as faixas são portáveis.
+- **Verificações**: `npm run lint` ✓, `npx tsc --noEmit` ✓, `npm run build` ✓, `node scripts/qa-shot.js` → `overflowDesktop: false`, `overflowMobile: false`, API `{ok:true}`, `errors: []`.
+- **Screenshot** `scripts/qa/final-1366.png` (1366×768): hero, barra de valores, cartão evento e Quem Somos cabem no ecrã sem ampliação — equivalente a ~80% de zoom.
+- Testes Playwright manuais: sem overflow horizontal e sem colisões logo→nav→botão em 1024/1124/1280/1366/1440/1536/1672/1920; mobile 390 intacto (faixas só ≥1024).
+- Nota: `zoom` em `html` mantém `position: fixed` do menu móvel a funcionar (só é usado <1024, onde não há zoom).
 
 ## Verificações finais (tudo ✓)
 - `npm run lint` 0 erros, `npx tsc --noEmit` ✓, `npm run build` ✓ (14 rotas).
@@ -61,6 +82,7 @@ Referências: `UI Landing Page.png` (desktop 1672×941) e `ui web App.png` (mobi
 2. ~~Testar form completo no browser~~ ✓ (feito — validação + sucesso OK).
 3. ~~Rever screenshots das páginas secundárias~~ ✓ (feito — sem desvios; stadium.jpg reparado).
 4. Quando houver domínio: preencher `SITE_URL` e `WHATSAPP_NUMBER` no `.env`.
+5. Quando houver dados bancários: preencher `DONATION_IBAN`, `DONATION_HOLDER`, `DONATION_PAYPAL` (a página `/donativos` mostra "em breve" enquanto vazios).
 
 ## Como correr
 ```

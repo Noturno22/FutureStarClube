@@ -60,3 +60,9 @@ next-env.d.ts
 # qa screenshots (raiz)
 /refina-*.png
 /refinar.png
+
+# imagens não utilizadas
+/public/images/dddball.png
+/public/images/hero-playeddrs.jpg
+/public/images/images.jpg
+/public/images/Estadio-11Nov-Luanda_03_linke-Seite-Bogen_LWS-2011-08-NC_0991.jpg

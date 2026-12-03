@@ -96,7 +96,7 @@ export default function ValuesBar() {
             >
               {item.icon}
             </span>
-            <span className="text-[clamp(11.5px,2.3cqw,16.5px)] leading-[1.2] font-medium tracking-[-0.01em] text-white">
+            <span className="text-[clamp(9.5px,1.7cqw,13px)] leading-[1.2] font-medium tracking-[-0.01em] text-white">
               {item.title}
             </span>
             {i > 0 && (

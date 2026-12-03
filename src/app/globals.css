@@ -16,6 +16,45 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Design afinado para 1672px — em ecrãs desktop mais estreitos (ex.: 1366×768)
+   o site fica "ampliado". Reduzimos o zoom do documento em faixas para
+   reproduzir o aspeto de ~80% de zoom do navegador, sem scroll horizontal. */
+@media (min-width: 1024px) and (max-width: 1123px) {
+  html {
+    zoom: 0.65;
+  }
+}
+@media (min-width: 1124px) and (max-width: 1223px) {
+  html {
+    zoom: 0.7;
+  }
+}
+@media (min-width: 1224px) and (max-width: 1323px) {
+  html {
+    zoom: 0.75;
+  }
+}
+@media (min-width: 1324px) and (max-width: 1423px) {
+  html {
+    zoom: 0.81;
+  }
+}
+@media (min-width: 1424px) and (max-width: 1523px) {
+  html {
+    zoom: 0.87;
+  }
+}
+@media (min-width: 1524px) and (max-width: 1623px) {
+  html {
+    zoom: 0.93;
+  }
+}
+@media (min-width: 1624px) and (max-width: 1671px) {
+  html {
+    zoom: 0.97;
+  }
+}
+
 body {
   background: var(--color-ink);
   color: #ffffff;

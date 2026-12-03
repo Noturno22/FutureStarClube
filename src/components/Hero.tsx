@@ -69,7 +69,7 @@ export default function Hero() {
           <br className="hidden lg:block" /> sonhos e futuro.
         </p>
 
-        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center lg:mt-9">
+        <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center lg:mt-9">
           <Link
             href="/inscricao"
             className="btn-gold h-[49px] w-full px-7 text-base sm:w-auto lg:w-[274px]"

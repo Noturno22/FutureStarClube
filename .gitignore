@@ -55,3 +55,8 @@ next-env.d.ts
 
 # playwright debug artefacts
 .playwright-mcp/
+/scripts/tmp-*.js
+
+# qa screenshots (raiz)
+/refina-*.png
+/refinar.png

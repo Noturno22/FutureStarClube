@@ -1,14 +1,12 @@
 import { Medal, Star, Trophy } from "lucide-react";
 
-function BallIcon({ size = 34 }: { size?: number }) {
+function BallIcon() {
   return (
     <svg
-      width={size}
-      height={size}
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden
-      className="text-gold-lum"
+      className="h-full w-full text-gold-lum"
     >
       <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.6" />
       <path
@@ -27,7 +25,7 @@ function BallIcon({ size = 34 }: { size?: number }) {
 
 const items = [
   {
-    icon: <Trophy size={34} strokeWidth={1.8} className="text-gold-lum" />,
+    icon: <Trophy strokeWidth={1.7} className="h-full w-full text-gold-lum" />,
     title: (
       <>
         Formação
@@ -37,7 +35,7 @@ const items = [
     ),
   },
   {
-    icon: <Medal size={34} strokeWidth={1.8} className="text-gold-lum" />,
+    icon: <Medal strokeWidth={1.7} className="h-full w-full text-gold-lum" />,
     title: (
       <>
         Disciplina
@@ -58,7 +56,11 @@ const items = [
   },
   {
     icon: (
-      <Star size={34} strokeWidth={1.8} className="text-gold-lum" fill="currentColor" />
+      <Star
+        strokeWidth={1.7}
+        fill="currentColor"
+        className="h-full w-full text-gold-lum"
+      />
     ),
     title: (
       <>
@@ -73,7 +75,7 @@ const items = [
 export default function ValuesBar() {
   return (
     <div
-      className="relative overflow-hidden rounded-2xl"
+      className="@container relative overflow-hidden rounded-2xl"
       style={{
         backgroundImage:
           "linear-gradient(#060606,#060606), linear-gradient(100deg, #d6a52d 0%, rgba(214,165,45,0.55) 18%, rgba(214,165,45,0.08) 45%, rgba(214,165,45,0.06) 70%, rgba(214,165,45,0.35) 100%)",
@@ -82,36 +84,31 @@ export default function ValuesBar() {
         border: "1px solid transparent",
       }}
     >
-      <div className="grid grid-cols-4 gap-y-4 px-3 py-5 sm:gap-y-0 sm:px-7 sm:py-6 lg:h-[124px] lg:items-center lg:py-0">
+      <div className="grid grid-cols-[1.25fr_1.05fr_1.5fr_1.1fr] px-3 py-4 @xl:h-[124px] @xl:items-center @xl:px-4 @xl:py-0">
         {items.map((item, i) => (
           <div
             key={i}
-            className="relative flex flex-col items-center justify-center gap-1.5 px-0.5 text-center sm:flex-row sm:gap-3 sm:px-3 sm:text-left lg:gap-4"
+            className="relative flex flex-col items-center justify-center gap-2 px-0.5 text-center @xl:flex-row @xl:gap-3 @xl:px-1.5 @xl:text-left"
           >
-            <span className="shrink-0 scale-[0.78] sm:scale-100" aria-hidden>
+            <span
+              className="flex h-7 w-7 shrink-0 items-center justify-center @xl:h-10 @xl:w-10"
+              aria-hidden
+            >
               {item.icon}
             </span>
-            <span className="text-[11px] leading-[1.2] font-semibold text-white sm:text-sm lg:text-[15px]">
+            <span className="text-[clamp(11.5px,2.3cqw,16.5px)] leading-[1.2] font-medium tracking-[-0.01em] text-white">
               {item.title}
             </span>
-            {i < items.length - 1 && (
+            {i > 0 && (
               <span
                 aria-hidden
-                className="absolute -right-2 top-1/2 h-10 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-white/25 to-transparent lg:hidden"
+                className="absolute left-0 top-1/2 h-16 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-white/30 to-transparent @xl:h-20"
               />
             )}
           </div>
         ))}
       </div>
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
-        {[25, 50, 75].map((pct) => (
-          <span
-            key={pct}
-            className="absolute top-1/2 h-14 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-white/25 to-transparent"
-            style={{ left: `${pct}%` }}
-          />
-        ))}
-      </div>
     </div>
   );
 }
+

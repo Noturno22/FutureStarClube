@@ -1,6 +1,6 @@
 # Progresso — FUTURAS ESTRELAS (retomar sessão)
 
-Estado: **ronda QA desktop+mobile CONCLUÍDA — comparação visual ✓, formulário testado ✓, páginas secundárias ✓, `stadium.jpg` reparado ✓. Só falta domínio (SITE_URL/WHATSAPP_NUMBER).**
+Estado: **ronda QA desktop+mobile CONCLUÍDA — comparação visual ✓, formulário testado ✓, páginas secundárias ✓, `stadium.jpg` reparado ✓. Secção Programação (19/12/26) adicionada a `/eventos` ✓. Só falta domínio (SITE_URL/WHATSAPP_NUMBER).**
 
 ## Verificações finais (tudo ✓)
 - `npm run lint` 0 erros, `npx tsc --noEmit` ✓, `npm run build` ✓ (14 rotas).
@@ -16,6 +16,11 @@ Estado: **ronda QA desktop+mobile CONCLUÍDA — comparação visual ✓, formul
 - Reparada com sharp: faixa inferior (y≥58) reconstruída a partir do pitch limpo do lado esquerdo (extract+flop+resize) com feather de 8px na junção; borda residual máxima 2.2 (invisível).
 - Cache do Next Image limpo (`.next/cache/images`) e rebuild feito — `/_next/image` serve a versão limpa (edge@111 = 0).
 - Ficheiros de debug removidos; screenshot `eventos-img-only.png` confirma estádio limpo.
+
+## Programação oficial 19/12/26 (secção em `/eventos`)
+- Timeline `<ol>` com 11 entradas (09h DJ → 14h30 fim), badge de hora dourado + linha conectora, dados exatamente como fornecidos pelo utilizador (não inventar).
+- Título "Dia de actividade — das 10h00 às 14h30."; subtexto com data/local/DJ desde as 9h00.
+- Verificado: lint ✓, tsc ✓, build ✓ (14 rotas), desktop ✓, mobile 390px `overflow: false` ✓, consola sem erros (o 404 inicial era manifest obsoleto — reiniciar `next start` após rebuild).
 
 ## Feito (todas as sessões)
 - Design system em `globals.css` (@theme cores gold/ink, font Archivo via `next/font/google` 400–900 + itálico, utilitários `btn-gold`, `btn-ghost`, `label-gold`, `text-gold-gradient`, `card-dark`, `field-*`, animações fade-up).

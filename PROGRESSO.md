@@ -1,6 +1,6 @@
 # Progresso — FUTURAS ESTRELAS (retomar sessão)
 
-Estado: **Rota `/donativos` criada e verificada (lint/tsc/build/qa-shot ✓, screenshots desktop+mobile ✓) + zoom em faixas RESOLVIDO. Trabalho por commitar. Só falta domínio (SITE_URL/WHATSAPP_NUMBER) + dados de donativo (DONATION_IBAN/HOLDER/PAYPAL).**
+Estado: **Rota `/donativos` criada e verificada (lint/tsc/build/qa-shot ✓, screenshots desktop+mobile ✓) + zoom em faixas RESOLVIDO. Commitado (244c5ed + 7a1f156). Só falta domínio (SITE_URL/WHATSAPP_NUMBER) + dados de donativo (DONATION_IBAN/HOLDER/PAYPAL).**
 
 ## Sessão atual: página `/donativos` + correção de zoom
 - **Zoom em faixas** (resolvido, ver secção abaixo) + **página nova `/donativos`**:

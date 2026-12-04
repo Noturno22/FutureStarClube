@@ -4,9 +4,9 @@ import { ArrowRight, CalendarDays, CalendarClock, MapPin } from "lucide-react";
 
 export default function EventCard() {
   return (
-    <article className="card-dark relative flex min-h-[132px] overflow-hidden">
-      <div className="flex flex-1 flex-col justify-center gap-1.5 p-4 lg:gap-2 lg:p-5">
-        <p className="flex items-center gap-2 text-[12.5px] font-semibold text-white lg:text-[15px]">
+    <article data-reveal className="card-dark relative flex min-h-[132px] overflow-hidden">
+      <div className="flex flex-1 flex-col justify-center gap-1.5 p-4">
+        <p className="flex items-center gap-2 text-[12.5px] font-semibold text-white lg:text-[14px]">
           <CalendarDays size={16} className="text-gold-btn" aria-hidden />
           Próximo Evento
         </p>

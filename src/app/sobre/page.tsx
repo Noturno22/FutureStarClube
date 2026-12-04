@@ -26,7 +26,7 @@ export default function SobrePage() {
 
       <section className="container-site py-14 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
+          <div data-reveal data-cascade>
             <p className="label-gold">Quem Somos</p>
             <h2 className="mt-4 text-3xl leading-tight font-black text-white italic lg:text-4xl">
               A nossa missão
@@ -47,7 +47,7 @@ export default function SobrePage() {
             </Link>
           </div>
 
-          <ul className="flex flex-col gap-4">
+          <ul data-reveal data-cascade className="flex flex-col gap-4">
             {[
               {
                 t: "Excelência desportiva",

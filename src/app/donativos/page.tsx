@@ -68,12 +68,15 @@ export default function DonativosPage() {
         subtitle="Cada donativo leva um jovem mais perto do treino, da competição e do sonho de jogar futebol."
       />
 
-      <section className="container-site py-14 lg:py-20">
+      <section data-reveal data-cascade className="container-site py-14 lg:py-20">
         <h2 className="max-w-[700px] text-[clamp(1.6rem,3vw,2.2rem)] font-black text-white italic">
           Onde vai o teu{" "}
           <span className="text-gold-gradient">apoio</span>
         </h2>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+        <div
+          data-cascade
+          className="mt-8 grid gap-6 sm:grid-cols-2"
+        >
           {donativos.map((d) => (
             <article key={d.title} className="card-dark p-7 lg:p-8">
               <span aria-hidden>{d.icon}</span>
@@ -87,7 +90,7 @@ export default function DonativosPage() {
       </section>
 
       <section className="border-t border-white/10 bg-ink-2 py-14 lg:py-20">
-        <div className="container-site">
+        <div data-reveal data-cascade className="container-site">
           <h2 className="text-[clamp(1.6rem,3vw,2.2rem)] font-black text-white italic">
             Como <span className="text-gold-gradient">doar</span>
           </h2>
@@ -96,7 +99,10 @@ export default function DonativosPage() {
             connosco antes de fazer a transferência.
           </p>
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          <div
+            data-cascade
+            className="mt-8 grid gap-6 lg:grid-cols-3"
+          >
             <article className="card-dark flex flex-col p-7">
               <span aria-hidden>
                 <Landmark size={34} strokeWidth={1.8} className="text-gold-lum" />

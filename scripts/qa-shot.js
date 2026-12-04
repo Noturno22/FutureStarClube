@@ -18,7 +18,7 @@ async function ready(page) {
       5000
     );
   });
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(1700);
 }
 
 (async () => {

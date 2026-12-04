@@ -69,7 +69,7 @@ export default function AcademiaPage() {
       />
 
       <section className="container-site py-14 lg:py-20">
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div data-reveal data-cascade className="grid gap-6 sm:grid-cols-2">
           {pilares.map((p) => (
             <article key={p.title} className="card-dark p-7 lg:p-8">
               <span aria-hidden>{p.icon}</span>
@@ -81,7 +81,10 @@ export default function AcademiaPage() {
           ))}
         </div>
 
-        <div className="card-dark mt-10 flex flex-col items-start gap-5 p-7 sm:flex-row sm:items-center sm:justify-between lg:p-9">
+        <div
+          data-reveal
+          className="card-dark mt-10 flex flex-col items-start gap-5 p-7 sm:flex-row sm:items-center sm:justify-between lg:p-9"
+        >
           <div>
             <h2 className="text-2xl font-black text-gold-gradient italic">
               Pronto para começar?

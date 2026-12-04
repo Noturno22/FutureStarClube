@@ -75,6 +75,7 @@ const items = [
 export default function ValuesBar() {
   return (
     <div
+      data-reveal
       className="@container relative overflow-hidden rounded-2xl"
       style={{
         backgroundImage:
@@ -84,7 +85,10 @@ export default function ValuesBar() {
         border: "1px solid transparent",
       }}
     >
-      <div className="grid grid-cols-[1.25fr_1.05fr_1.5fr_1.1fr] px-3 py-4 @xl:h-[124px] @xl:items-center @xl:px-4 @xl:py-0">
+      <div
+        data-cascade
+        className="grid grid-cols-[1.25fr_1.05fr_1.5fr_1.1fr] px-3 py-4 @xl:h-[124px] @xl:items-center @xl:px-4 @xl:py-0"
+      >
         {items.map((item, i) => (
           <div
             key={i}

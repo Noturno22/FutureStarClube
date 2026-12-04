@@ -26,7 +26,7 @@ export default function InscricaoPage() {
       />
 
       <section className="container-site py-14 lg:py-20">
-        <div className="mx-auto max-w-[820px]">
+        <div data-reveal className="mx-auto max-w-[820px]">
           <InscricaoForm whatsappNumber={whatsappNumber} />
         </div>
       </section>

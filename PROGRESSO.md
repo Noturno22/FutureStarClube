@@ -1,6 +1,34 @@
 # Progresso — FUTURAS ESTRELAS (retomar sessão)
 
-Estado: **Rota `/donativos` criada e verificada (lint/tsc/build/qa-shot ✓, screenshots desktop+mobile ✓) + zoom em faixas RESOLVIDO. Commitado (244c5ed + 7a1f156). Só falta domínio (SITE_URL/WHATSAPP_NUMBER) + dados de donativo (DONATION_IBAN/HOLDER/PAYPAL).**
+Estado: **Animações cascata ✓ + Afinar +71px RESOLVIDO (scrollH 1012→941 = ref exato) — TUDO POR COMMITAR. Pendente: "ligar" ícones sociais (faltam URLs do utilizador) + domínio (SITE_URL/WHATSAPP_NUMBER) + dados donativo (DONATION_*).**
+
+## Sessão atual (parte 2): animações cascata + afinar ritmo vertical
+### A) Animações cascata (feito, verificado)
+- Mecanismo sem libs: `globals.css` (`.anim-d1…d6` + `[data-reveal]`/`[data-cascade]` + prefers-reduced-motion), script inline no `<body>` (`has-reveal` antes da pintura + safety 4s via `data-reveal-ready`), `src/components/Reveal.tsx` (IntersectionObserver, re-observa no `usePathname` p/ SPA).
+- Aplicado: Hero/PageHero (fade-up encadeado), ValuesBar, EventCard, QuemSomos, Footer + todas as páginas secundárias (sobre/academia/eventos/galeria/contato/inscricao/donativos).
+- QA: `scripts/qa-reveal-test.js` ✓ (escondido antes do scroll → revela; SPA OK; errs []). `qa-shot.js` espera 1700ms no fim do scroll.
+- NOTA: `qa-shot.js` tem corrida com hidratação (footer pode não revelar no screenshot se o scroll correr antes do Reveal montar) — melhorar: `waitForFunction(data-revealReady)` no `ready()`.
+
+### B) Afinar +71px (feito — scrollH 1012→941, ref=941 ✓)
+Comparação pixel-a-pixel ref (`UI Landing Page.png`) vs atual via `scripts/qa-scan.js`, `qa-overlay.js`, `qa-crop.js` (overlays em `scripts/qa/`).
+- **Hero**: `lg:pb-1→pb-6`, subtítulo `lg:mt-6→mt-4`, botões `lg:mt-9→mt-3` (botões estavam encostados em baixo vs ref com respiro) → barra 527→515 (ref ~513).
+- **EventCard**: `lg:gap-2 lg:p-5→gap-1.5 p-4`, label `lg:text-[15px]→[14px]` → cartão 157→141 (bottom 679→651, ref ~650).
+- **page.tsx**: spacer `lg:h-3→lg:h-0` e `lg:h-1→lg:h-0`.
+- **QuemSomos**: h2 `mt-3→mt-2` + `leading-[1.22]→[1.16]`, p `mt-3→mt-2`, botão wrapper `mt-5→mt-2`, botão `h-12→h-11`.
+- **Footer**: `lg:py-4→lg:py-3.5` (h 61→57, ref 58).
+- **Bola decorativa**: `h-[300px]→h-[285px]` (transbordava e dava scroll fantasma +10).
+- **Medição final** (`node scripts/qa-measure.js`): scrollH **941 = ref** ✓; barra 515–641, cartão 510–651, label 660, h2 691, p 775, botão 835–879, cards 687–833 (ref 688–832), linha footer 884 (ref 883), fim 941 ✓ — todos ±5px.
+- Ainda NÃO re-verificado: qa-shot completo + screenshots mobile (desktop sem overflow antes das últimas alterações; refazer na próxima sessão).
+
+### C) "Ligar" ícones sociais do footer — BLOQUEADO, precisa do utilizador
+- Ícones hoje são decorativos (`<span>`). Para ligar **preciso das URLs**: Instagram, Facebook, YouTube (+ WhatsApp usa `WHATSAPP_NUMBER` quando existir). Não inventar URLs (regra crítica).
+- Plano: env vars `SOCIAL_INSTAGRAM/FACEBOOK/YOUTUBE` (ou literais no `Footer.tsx` se o utilizador der os links) → `<a target="_blank" rel="noopener noreferrer">`; sem URL mantém `<span>`.
+
+### Pendências gerais
+1. Commitar TUDO (animações + afinar + scripts de QA novos: qa-measure/qa-scan/qa-overlay/qa-crop/qa-reveal-test) + push.
+2. Correr `node scripts/qa-shot.js` e conferir screenshots (desktop+mobile) após afinar.
+3. URLs sociais do utilizador → footer clicável.
+4. `.env`/Vercel: `SITE_URL`, `WHATSAPP_NUMBER`, `DONATION_IBAN/HOLDER/PAYPAL`.
 
 ## Sessão atual: página `/donativos` + correção de zoom
 - **Zoom em faixas** (resolvido, ver secção abaixo) + **página nova `/donativos`**:

@@ -50,26 +50,26 @@ export default function Hero() {
         <div className="absolute right-6 top-0 h-full w-[3px] rotate-[18deg] bg-gradient-to-b from-transparent via-gold/70 to-transparent" />
       </div>
 
-      <div className="container-site relative z-10 pb-3 pt-[150px] lg:min-h-[490px] lg:pb-1 lg:pt-[164px]">
-        <p className="label-gold animate-fade-up justify-self-start lg:ml-[185px]">
+      <div className="container-site relative z-10 pb-3 pt-[150px] lg:min-h-[490px] lg:pb-6 lg:pt-[164px]">
+        <p className="label-gold animate-fade-up anim-d1 justify-self-start lg:ml-[185px]">
           Academia de Futebol
         </p>
 
-        <h1 className="animate-fade-up mt-4 max-w-[820px] text-[clamp(2.6rem,7vw,4.6rem)] leading-[1.02] font-black tracking-tight text-gold-gradient italic lg:mt-3 lg:text-[72px]">
+        <h1 className="animate-fade-up anim-d2 mt-4 max-w-[820px] text-[clamp(2.6rem,7vw,4.6rem)] leading-[1.02] font-black tracking-tight text-gold-gradient italic lg:mt-3 lg:text-[72px]">
           FUTURAS ESTRELAS
         </h1>
 
-        <h2 className="animate-fade-up mt-1 max-w-[780px] text-[clamp(2.4rem,6.5vw,4.4rem)] leading-[1.05] font-black tracking-tight text-white italic lg:mt-0 lg:text-[70px]">
+        <h2 className="animate-fade-up anim-d3 mt-1 max-w-[780px] text-[clamp(2.4rem,6.5vw,4.4rem)] leading-[1.05] font-black tracking-tight text-white italic lg:mt-0 lg:text-[70px]">
           ESTÁ A CHEGAR!
         </h2>
 
-        <p className="animate-fade-up mt-5 max-w-[460px] text-lg leading-8 text-white/90 italic lg:mt-6 lg:text-2xl">
+        <p className="animate-fade-up anim-d4 mt-5 max-w-[460px] text-lg leading-8 text-white/90 italic lg:mt-4 lg:text-2xl">
           Formamos campeões,
           <br className="lg:hidden" /> com disciplina,
           <br className="hidden lg:block" /> sonhos e futuro.
         </p>
 
-        <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center lg:mt-9">
+        <div className="animate-fade-up anim-d5 mt-8 flex flex-col gap-6 sm:flex-row sm:items-center lg:mt-3">
           <Link
             href="/inscricao"
             className="btn-gold h-[49px] w-full px-7 text-base sm:w-auto lg:w-[274px]"

@@ -85,7 +85,10 @@ export default function EventosPage() {
       />
 
       <section className="container-site py-14 lg:py-20">
-        <article className="card-dark overflow-hidden lg:flex lg:min-h-[280px]">
+        <article
+          data-reveal
+          className="card-dark overflow-hidden lg:flex lg:min-h-[280px]"
+        >
           <div className="flex-1 p-7 lg:p-10">
             <p className="flex items-center gap-2 font-semibold text-white">
               <CalendarDays size={20} className="text-gold-btn" aria-hidden />
@@ -121,7 +124,7 @@ export default function EventosPage() {
           </div>
         </article>
 
-        <div className="mt-14 lg:mt-20">
+        <div data-reveal data-cascade className="mt-14 lg:mt-20">
           <p className="label-gold">Programação</p>
           <h2 className="mt-3 text-[clamp(1.7rem,3vw,2.3rem)] leading-tight font-black text-white italic">
             Dia de actividade —{" "}

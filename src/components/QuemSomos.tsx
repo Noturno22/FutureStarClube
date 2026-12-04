@@ -86,7 +86,7 @@ export default function QuemSomos() {
       {/* Bola decorativa parcial à esquerda */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-28 top-0 hidden h-[300px] w-[280px] overflow-hidden xl:block"
+        className="pointer-events-none absolute -left-28 top-0 hidden h-[285px] w-[280px] overflow-hidden xl:block"
       >
         <Image
           src="/images/ball.png"
@@ -101,26 +101,30 @@ export default function QuemSomos() {
       </div>
 
       <div className="relative grid gap-8 lg:grid-cols-[640px_minmax(0,1fr)] lg:items-start lg:gap-[26px]">
-        <div className="lg:pl-[100px] lg:pt-1">
+        <div data-reveal data-cascade className="lg:pl-[100px] lg:pt-1">
           <p className="label-gold">Quem Somos</p>
-          <h2 className="mt-3 text-[clamp(1.7rem,2.2vw,2.05rem)] leading-[1.22] font-black tracking-[-0.03em] text-white italic lg:whitespace-nowrap">
+          <h2 className="mt-2 text-[clamp(1.7rem,2.2vw,2.05rem)] leading-[1.16] font-black tracking-[-0.03em] text-white italic lg:whitespace-nowrap">
             Mais que uma Academia
             <br />
             <span className="text-gold-gradient">um caminho para o futuro.</span>
           </h2>
-          <p className="mt-3 max-w-[540px] text-[17px] leading-[1.5] text-white/85 lg:text-[17.5px] lg:leading-[1.5]">
+          <p className="mt-2 max-w-[540px] text-[17px] leading-[1.5] text-white/85 lg:text-[17.5px] lg:leading-[1.5]">
             A Futuras Estrelas é uma academia de futebol dedicada a formar
             jovens talentos, promovendo valores, disciplina e paixão pelo jogo.
           </p>
-          <div className="mt-5 flex justify-center lg:justify-start">
-            <Link href="/sobre" className="btn-gold h-12 px-7 text-[15px]">
+          <div className="mt-2 flex justify-center lg:justify-start">
+            <Link href="/sobre" className="btn-gold h-11 px-7 text-[15px]">
               Conheça a Academia
               <ArrowRight size={17} aria-hidden />
             </Link>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:gap-[26px] sm:grid-cols-[1.4fr_1fr_1fr] lg:pt-9">
+        <div
+          data-reveal
+          data-cascade
+          className="grid grid-cols-3 gap-2 sm:gap-[26px] sm:grid-cols-[1.4fr_1fr_1fr] lg:pt-9"
+        >
           {cards.map((c) => (
             <article
               key={c.title}

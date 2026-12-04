@@ -59,7 +59,7 @@ export default function Footer() {
             "linear-gradient(90deg, #ffc94a 0%, #f1ba4f 8%, #d6a52d 18%, rgba(214,165,45,0.25) 38%, rgba(214,165,45,0.12) 55%, rgba(214,165,45,0.3) 72%, #d6a52d 88%, #f1ba4f 100%)",
         }}
       />
-      <div className="bg-ink py-6 lg:py-4">
+      <div data-reveal className="bg-ink py-6 lg:py-3.5">
         <div className="container-site flex items-center justify-between gap-4 lg:gap-0">
           <div className="flex items-center gap-5 text-gold-lum sm:gap-6" aria-hidden>
             {socials.map((s) => (

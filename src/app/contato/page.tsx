@@ -24,7 +24,7 @@ export default function ContatoPage() {
       />
 
       <section className="container-site py-14 lg:py-20">
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div data-reveal data-cascade className="grid gap-8 lg:grid-cols-2">
           <div className="card-dark p-7 lg:p-9">
             <h2 className="text-2xl font-black text-white italic">
               Onde estamos

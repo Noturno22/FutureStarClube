@@ -30,11 +30,11 @@ export default function Home() {
       </section>
 
       {/* Espaço até Quem Somos (medido: evento termina ~651, label ~660) */}
-      <div aria-hidden className="h-6 lg:h-3" />
+      <div aria-hidden className="h-6 lg:h-0" />
 
       <QuemSomos />
 
-      <div aria-hidden className="h-10 lg:h-1" />
+      <div aria-hidden className="h-10 lg:h-0" />
     </>
   );
 }

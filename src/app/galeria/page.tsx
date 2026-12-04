@@ -41,7 +41,11 @@ export default function GaleriaPage() {
       />
 
       <section className="container-site py-14 lg:py-20">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          data-reveal
+          data-cascade
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {photos.map((p) => (
             <figure
               key={p.src}

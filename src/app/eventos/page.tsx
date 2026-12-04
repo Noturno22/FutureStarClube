@@ -115,7 +115,7 @@ export default function EventosPage() {
           <div className="relative min-h-[200px] w-full lg:min-h-full lg:w-[420px]">
             <Image
               src="/images/stadium.jpg"
-              alt="Estádio iluminado à noite"
+              alt="Estádio com pista de atletismo e bancadas"
               fill
               sizes="(min-width: 1024px) 420px, 100vw"
               className="object-cover"

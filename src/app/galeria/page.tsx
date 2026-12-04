@@ -16,7 +16,7 @@ const photos = [
   },
   {
     src: "/images/stadium.jpg",
-    alt: "Estádio iluminado à noite",
+    alt: "Estádio com pista de atletismo e bancadas",
     span: "",
   },
   {

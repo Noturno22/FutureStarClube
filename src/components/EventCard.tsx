@@ -26,7 +26,7 @@ export default function EventCard() {
       <div className="relative w-[48%] shrink-0 lg:w-[274px]">
         <Image
           src="/images/stadium.jpg"
-          alt="Estádio iluminado à noite"
+          alt="Estádio com pista de atletismo e bancadas"
           fill
           sizes="(min-width: 1024) 274px, 44vw"
           className="object-cover"

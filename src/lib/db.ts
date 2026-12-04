@@ -69,11 +69,11 @@ function ensureNeonSchema() {
   return neonSchema;
 }
 
-export async function saveInscricao(data: InscricaoData): Promise<void> {
+export async function saveInscricao(data: InscricaoData): Promise<number> {
   if (process.env.DATABASE_URL) {
     await ensureNeonSchema();
     const sql = getNeon();
-    await sql`
+    const rows = (await sql`
       INSERT INTO inscricoes
         (nome_atleta, data_nascimento, idade, sexo, nome_encarregado,
          telefone, email, experiencia, posicao, observacoes)
@@ -82,26 +82,30 @@ export async function saveInscricao(data: InscricaoData): Promise<void> {
          ${data.nomeEncarregado}, ${data.telefone}, ${data.email || null},
          ${data.experiencia || null}, ${data.posicao || null},
          ${data.observacoes || null})
-    `;
-    return;
+      RETURNING id
+    `) as unknown as Record<string, unknown>[];
+    return Number(rows[0]?.id ?? 0);
   }
 
   const db = getSqlite();
-  db.prepare(
-    `INSERT INTO inscricoes
-      (nome_atleta, data_nascimento, idade, sexo, nome_encarregado,
-       telefone, email, experiencia, posicao, observacoes)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).run(
-    data.nomeAtleta,
-    data.dataNascimento,
-    data.idade,
-    data.sexo,
-    data.nomeEncarregado,
-    data.telefone,
-    data.email || null,
-    data.experiencia || null,
-    data.posicao || null,
-    data.observacoes || null,
-  );
+  const res = db
+    .prepare(
+      `INSERT INTO inscricoes
+        (nome_atleta, data_nascimento, idade, sexo, nome_encarregado,
+         telefone, email, experiencia, posicao, observacoes)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .run(
+      data.nomeAtleta,
+      data.dataNascimento,
+      data.idade,
+      data.sexo,
+      data.nomeEncarregado,
+      data.telefone,
+      data.email || null,
+      data.experiencia || null,
+      data.posicao || null,
+      data.observacoes || null,
+    );
+  return Number(res.lastInsertRowid ?? 0);
 }

@@ -1,6 +1,27 @@
 # Progresso — FUTURAS ESTRELAS (retomar sessão)
 
-Estado: **Animações cascata ✓ + Afinar +71px ✓ (scrollH 941 = ref) + QA pós-afinar ✓ — TUDO COMMITADO e árvore limpa. Pendente (só depende do utilizador): URLs sociais para footer clicável + domínio (SITE_URL/WHATSAPP_NUMBER) + dados donativo (DONATION_*).**
+Estado: **QA pós-afinar ✓ + Ficha de inscrição 1–5 ✓ (tudo por commitar). Pendente (só depende do utilizador): URLs sociais para footer clicável + domínio (SITE_URL/WHATSAPP_NUMBER) + dados donativo (DONATION_*).**
+
+## Sessão atual (parte 4): ficha de inscrição — 1 a 5 + design
+### Alterações feitas (lint ✓, tsc ✓, build ✓ 15 rotas, qa-shot ✓, form testado no browser ✓)
+1. **Validação no cliente** (`InscricaoForm.tsx`): `inscricaoSchema.safeParse(form)` **antes** do `fetch` — submit vazio mostra os 5 erros **sem qualquer pedido de rede** (medição: `posts: 0`). Só depois faz POST.
+2. **Foco no 1º campo com erro**: `focusField()` → `document.getElementById(name)` + `focus({preventScroll})` + `scrollIntoView({block:"center"})`, chamado via `requestAnimationFrame` após `setErrors` (tanto no erro local como no `fieldErrors` do servidor). Cada erro tem `id="<campo>-error"` e o input `aria-describedby` a apontar para ele + `required`. *(Nota: não usar refs — o lint `react-hooks/refs` proíbe criar ref-callbacks em render; `getElementById` resolve e é mais simples.)*
+3. **Rascunho automático**: grava em `localStorage["fe:inscricao:draft:v1"]` dentro de `set()` (só quando há valor; remove quando fica vazio); recupera no `useEffect` de montagem (após `setToday`, dentro de `try/catch`, só aceita chaves string não vazias); mostra "Recuperámos o rascunho anterior. [Limpar]" (`clearDraft`); limpa no sucesso.
+4. **Número de referência**: `saveInscricao` devolve agora o id — Neon `INSERT … RETURNING id` (cast para `Record<string,unknown>[]`, o `neon()` v1 não aceita genérico), SQLite `result.lastInsertRowid`; a API devolve `{ok:true, referencia:"0010"}` (padStart 4) e o ecrã de sucesso mostra **"Número de referência #XXXX"**.
+5. **Honeypot + rate limit** (`route.ts`): campo oculto `homepage` (`sr-only`, `tabIndex=-1`) → se preenchido, responde `{ok:true}` **sem guardar** e sem `referencia` (não denuncia o filtro); rate limit **5 pedidos / 10 min por IP** em `Map` no módulo (`x-forwarded-for`, limpeza acima de 500 chaves) → 429 com "Demasiadas tentativas…". *Em serverless/Vercel cada instância tem o seu bucket — reavaliar se mudar de hospedagem.*
+6. **Design/preenchimento**: 3 secções numeradas (`01 —— ATLETA`, `02 —— ENCARREGADO`, `03 —— FUTEBOL`) com linha divisória; **barra de progresso "Preenchimento 0/5"** (conta só os obrigatórios, anima `transition-[width]`); inputs com `py-3` (alvos de toque maiores) + `focus:ring-2 focus:ring-gold-btn/25`; `maxLength` em todos, `autoComplete` (`name` no encarregado, `tel`, `email`, `off` nos restantes), `inputMode`, `enterKeyHint`.
+
+### Testes executados (`scripts` temporários, removidos depois)
+- Submit vazio → 5 erros, foco `nomeAtleta`, **0 pedidos de rede** ✓
+- Preenche parcial → reload → valores + aviso de rascunho recuperados ✓; após sucesso rascunho = `null` ✓
+- Blur com email inválido → `#email-error` ✓
+- Submit válido → "Inscrição enviada!" + `#0009` (1 só POST) ✓
+- Honeypot → `200 {ok:true}` sem `referencia` ✓
+- Rate limit → `[400,400,400,429,429,429,429]` (janela já usada por C+honeypot) ✓
+- `node scripts/qa-shot.js` → `{overflowDesktop:false, overflowMobile:false, api:200 ok+referencia, errors:[]}` ✓
+- Screenshots: `page-inscricao.png` (desktop), `inscricao-mobile-erros.png` (erros vermelhos, sem overflow), `inscricao-progresso.png` (barra 2/5 = 40%) ✓
+- **NOTA**: o `[role="alert"]` que aparece na página é o `__next-route-announcer__` do próprio Next (dentro de shadow DOM — o `querySelectorAll` não o vê, o Playwright sim). Não é do form.
+- **NOTA QA**: o rate limit é memória do processo — **reiniciar o servidor antes de correr `qa-shot.js`** se a janela de 10 min estiver gasta, senão a API do teste dá 429.
 
 ## Sessão atual (parte 3): QA pós-afinar + fix da corrida do qa-shot
 - **`scripts/qa-shot.js` — `ready()` corrigido** (a nota da parte 2 estava correta: o scroll não revelava as secções baixas):
@@ -26,17 +47,22 @@ Comparação pixel-a-pixel ref (`UI Landing Page.png`) vs atual via `scripts/qa-
 - **Footer**: `lg:py-4→lg:py-3.5` (h 61→57, ref 58).
 - **Bola decorativa**: `h-[300px]→h-[285px]` (transbordava e dava scroll fantasma +10).
 - **Medição final** (`node scripts/qa-measure.js`): scrollH **941 = ref** ✓; barra 515–641, cartão 510–651, label 660, h2 691, p 775, botão 835–879, cards 687–833 (ref 688–832), linha footer 884 (ref 883), fim 941 ✓ — todos ±5px.
-- Ainda NÃO re-verificado: qa-shot completo + screenshots mobile (desktop sem overflow antes das últimas alterações; refazer na próxima sessão).
+- ~~Ainda NÃO re-verificado: qa-shot completo + screenshots mobile~~ ✓ (feito na parte 3).
 
 ### C) "Ligar" ícones sociais do footer — BLOQUEADO, precisa do utilizador
 - Ícones hoje são decorativos (`<span>`). Para ligar **preciso das URLs**: Instagram, Facebook, YouTube (+ WhatsApp usa `WHATSAPP_NUMBER` quando existir). Não inventar URLs (regra crítica).
-- Plano: env vars `SOCIAL_INSTAGRAM/FACEBOOK/YOUTUBE` (ou literais no `Footer.tsx` se o utilizador der os links) → `<a target="_blank" rel="noopener noreferrer">`; sem URL mantém `<span>`.
+- Plano: env vars `SOCIAL_INSTAGRAM/FACEBOOK/YOUTUBE` (ou literais no `Footer.tsx` se o utilizador dar os links) → `<a target="_blank" rel="noopener noreferrer">`; sem URL mantém `<span>`.
 
 ### Pendências gerais
-1. ~~Commitar TUDO + push~~ ✓ (já em `4205a3e`/`7e3b606`; árvore limpa).
-2. ~~Correr `node scripts/qa-shot.js` e conferir screenshots (desktop+mobile) após afinar~~ ✓ (feito — ver "parte 3").
+1. ~~Commitar TUDO + push~~ ✓.
+2. ~~Correr `node scripts/qa-shot.js` e conferir screenshots (desktop+mobile) após afinar~~ ✓ (parte 3).
 3. URLs sociais do utilizador → footer clicável. **BLOQUEADO** (não inventar URLs).
 4. `.env`/Vercel: `SITE_URL`, `WHATSAPP_NUMBER`, `DONATION_IBAN/HOLDER/PAYPAL`.
+5. Ficha de inscrição — **restantes melhorias (6, 7, 9) do plano**, pendentes de decisão:
+   - 6. `experiencia`/`posicao` texto livre → `<select>` **precisa das opções oficiais do utilizador** (não inventar).
+   - 7. Deteção de duplicado (mesmo telefone+nome em 24h) com aviso.
+   - 9. Texto legal de proteção de dados de menores (Lei 22/11, Angola).
+   - (1–5 + design feitos — ver "parte 4".)
 
 ## Sessão atual: página `/donativos` + correção de zoom
 - **Zoom em faixas** (resolvido, ver secção abaixo) + **página nova `/donativos`**:

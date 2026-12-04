@@ -3,16 +3,43 @@ const { chromium } = require("playwright");
 const path = require("path");
 
 async function ready(page) {
+  // Espera o Reveal montar (data-reveal-ready) antes de scrollar — evita
+  // corrida com a hidratação (footer sem revelar no screenshot).
+  await page
+    .waitForFunction(
+      () => document.documentElement.dataset.revealReady === "1",
+      null,
+      { timeout: 6000 },
+    )
+    .catch(() => {});
   await page.evaluate(async () => {
     const withTimeout = (p, ms) =>
       Promise.race([p, new Promise((r) => setTimeout(r, ms))]);
     await withTimeout(document.fonts.ready, 3000);
-    // Percorre a página para acionar imagens lazy
-    for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
+    // scroll-behavior: smooth faz o scroll programático nunca alcançar as
+    // secções baixas — desliga durante a passagem e espera os reveals.
+    const root = document.documentElement;
+    const prevBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    for (let y = 0; y < root.scrollHeight; y += 600) {
       window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 50));
+      await new Promise((r) => setTimeout(r, 60));
     }
+    window.scrollTo(0, root.scrollHeight);
+    await withTimeout(
+      (async () => {
+        while (
+          [...document.querySelectorAll("[data-reveal]")].some(
+            (el) => !el.classList.contains("is-visible"),
+          )
+        ) {
+          await new Promise((r) => setTimeout(r, 100));
+        }
+      })(),
+      5000,
+    );
     window.scrollTo(0, 0);
+    root.style.scrollBehavior = prevBehavior;
     await withTimeout(
       Promise.all([...document.images].map((i) => i.decode().catch(() => {}))),
       5000

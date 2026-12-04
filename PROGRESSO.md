@@ -1,13 +1,21 @@
 # Progresso — FUTURAS ESTRELAS (retomar sessão)
 
-Estado: **Animações cascata ✓ + Afinar +71px RESOLVIDO (scrollH 1012→941 = ref exato) — TUDO POR COMMITAR. Pendente: "ligar" ícones sociais (faltam URLs do utilizador) + domínio (SITE_URL/WHATSAPP_NUMBER) + dados donativo (DONATION_*).**
+Estado: **Animações cascata ✓ + Afinar +71px ✓ (scrollH 941 = ref) + QA pós-afinar ✓ — TUDO COMMITADO e árvore limpa. Pendente (só depende do utilizador): URLs sociais para footer clicável + domínio (SITE_URL/WHATSAPP_NUMBER) + dados donativo (DONATION_*).**
+
+## Sessão atual (parte 3): QA pós-afinar + fix da corrida do qa-shot
+- **`scripts/qa-shot.js` — `ready()` corrigido** (a nota da parte 2 estava correta: o scroll não revelava as secções baixas):
+  1. Espera `document.documentElement.dataset.revealReady === "1"` (timeout 6s) antes de scrollar — elimina a corrida com a hidratação do `Reveal`.
+  2. Causa real do footer/QuemSomos a preto no screenshot mobile: `html { scroll-behavior: smooth }` (globals.css:16) faz o `window.scrollTo(0, y)` programático nunca alcançar as secções baixas antes de voltar ao topo → IntersectionObserver nunca disparava. Fix: `root.style.scrollBehavior = "auto"` durante a passagem (restaura no fim) + espera até todos os `[data-reveal]` terem `is-visible` (timeout 5s) antes de voltar ao topo.
+- **Verificações**: `npm run lint` ✓, `npx tsc --noEmit` ✓, `npm run build` ✓ (15 rotas), `node scripts/qa-shot.js` → `{overflowDesktop:false, overflowMobile:false, api:{status:200,ok:true}, errors:[]}` ✓, `node scripts/qa-reveal-test.js` → before opacity 0 → after 1, SPA `/sobre` allVisible, errs [] ✓, `node scripts/qa-measure.js` → **scrollH 941** (hero 515, barra 515–641, cartão 510–651, h2 691, p 775, botão 835–879, cards 687–833, footer 884–941) = ref ✓.
+- **Screenshots conferidos**: `home-desktop.png` (igual à referência) e `home-mobile-full.png` (Quem Somos completo + footer 1 linha com ícones + `#FuturasEstrelas`, sem preto).
+- Servidor: rebuild + `next start` (porta 3000) antes do QA — obrigatório após editar fontes.
 
 ## Sessão atual (parte 2): animações cascata + afinar ritmo vertical
 ### A) Animações cascata (feito, verificado)
 - Mecanismo sem libs: `globals.css` (`.anim-d1…d6` + `[data-reveal]`/`[data-cascade]` + prefers-reduced-motion), script inline no `<body>` (`has-reveal` antes da pintura + safety 4s via `data-reveal-ready`), `src/components/Reveal.tsx` (IntersectionObserver, re-observa no `usePathname` p/ SPA).
 - Aplicado: Hero/PageHero (fade-up encadeado), ValuesBar, EventCard, QuemSomos, Footer + todas as páginas secundárias (sobre/academia/eventos/galeria/contato/inscricao/donativos).
 - QA: `scripts/qa-reveal-test.js` ✓ (escondido antes do scroll → revela; SPA OK; errs []). `qa-shot.js` espera 1700ms no fim do scroll.
-- NOTA: `qa-shot.js` tem corrida com hidratação (footer pode não revelar no screenshot se o scroll correr antes do Reveal montar) — melhorar: `waitForFunction(data-revealReady)` no `ready()`.
+- ~~NOTA: `qa-shot.js` tem corrida com hidratação~~ ✓ RESOLVIDO na parte 3 (`waitForFunction(data-revealReady)` + `scroll-behavior:auto`).
 
 ### B) Afinar +71px (feito — scrollH 1012→941, ref=941 ✓)
 Comparação pixel-a-pixel ref (`UI Landing Page.png`) vs atual via `scripts/qa-scan.js`, `qa-overlay.js`, `qa-crop.js` (overlays em `scripts/qa/`).
@@ -25,9 +33,9 @@ Comparação pixel-a-pixel ref (`UI Landing Page.png`) vs atual via `scripts/qa-
 - Plano: env vars `SOCIAL_INSTAGRAM/FACEBOOK/YOUTUBE` (ou literais no `Footer.tsx` se o utilizador der os links) → `<a target="_blank" rel="noopener noreferrer">`; sem URL mantém `<span>`.
 
 ### Pendências gerais
-1. Commitar TUDO (animações + afinar + scripts de QA novos: qa-measure/qa-scan/qa-overlay/qa-crop/qa-reveal-test) + push.
-2. Correr `node scripts/qa-shot.js` e conferir screenshots (desktop+mobile) após afinar.
-3. URLs sociais do utilizador → footer clicável.
+1. ~~Commitar TUDO + push~~ ✓ (já em `4205a3e`/`7e3b606`; árvore limpa).
+2. ~~Correr `node scripts/qa-shot.js` e conferir screenshots (desktop+mobile) após afinar~~ ✓ (feito — ver "parte 3").
+3. URLs sociais do utilizador → footer clicável. **BLOQUEADO** (não inventar URLs).
 4. `.env`/Vercel: `SITE_URL`, `WHATSAPP_NUMBER`, `DONATION_IBAN/HOLDER/PAYPAL`.
 
 ## Sessão atual: página `/donativos` + correção de zoom

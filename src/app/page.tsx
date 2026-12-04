@@ -34,7 +34,7 @@ export default function Home() {
 
       <QuemSomos />
 
-      <div aria-hidden className="h-10 lg:h-32" />
+      <div aria-hidden className="h-10 lg:h-20" />
     </>
   );
 }

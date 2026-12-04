@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
+import SplashScreen from "@/components/SplashScreen";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -49,9 +50,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{
             __html:
               "document.documentElement.classList.add('has-reveal');" +
-              "setTimeout(function(){if(!document.documentElement.dataset.revealReady)document.documentElement.classList.remove('has-reveal')},4000);",
+              "setTimeout(function(){if(!document.documentElement.dataset.revealReady)document.documentElement.classList.remove('has-reveal')},4000);" +
+              "setTimeout(function(){var s=document.getElementById('splash');if(s){s.style.opacity='0';s.style.pointerEvents='none';setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},500)}},6000);",
           }}
         />
+        <SplashScreen />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

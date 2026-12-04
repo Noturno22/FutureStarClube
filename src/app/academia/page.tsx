@@ -68,7 +68,7 @@ export default function AcademiaPage() {
         subtitle="Mais que uma Academia, um caminho para o futuro."
       />
 
-      <section className="container-site py-14 lg:py-20">
+      <section className="container-site pt-14 pb-24 lg:pt-20 lg:pb-32">
         <div data-reveal data-cascade className="grid gap-6 sm:grid-cols-2">
           {pilares.map((p) => (
             <article key={p.title} className="card-dark p-7 lg:p-8">

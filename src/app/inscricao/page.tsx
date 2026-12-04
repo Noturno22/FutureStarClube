@@ -25,7 +25,7 @@ export default function InscricaoPage() {
         subtitle="Preenche a ficha de inscrição. Não inventamos preços nem horários — a nossa equipa contacta-te com toda a informação."
       />
 
-      <section className="container-site py-14 lg:py-20">
+      <section className="container-site pt-14 pb-24 lg:pt-20 lg:pb-32">
         <div data-reveal className="mx-auto max-w-[820px]">
           <InscricaoForm whatsappNumber={whatsappNumber} />
         </div>

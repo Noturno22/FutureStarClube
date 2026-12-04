@@ -89,7 +89,7 @@ export default function DonativosPage() {
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-ink-2 py-14 lg:py-20">
+        <section className="border-t border-white/10 bg-ink-2 pt-14 pb-24 lg:pt-20 lg:pb-32">
         <div data-reveal data-cascade className="container-site">
           <h2 className="text-[clamp(1.6rem,3vw,2.2rem)] font-black text-white italic">
             Como <span className="text-gold-gradient">doar</span>

@@ -214,6 +214,7 @@ body {
     color: #ffffff;
     font-size: 0.95rem;
     outline: none;
+    color-scheme: dark;
     transition:
       border-color 0.2s ease,
       background 0.2s ease;
@@ -230,6 +231,11 @@ body {
 
   .field-input[aria-invalid="true"] {
     border-color: #f87171;
+  }
+
+  .field-input option {
+    background: #171717;
+    color: #ffffff;
   }
 
   .field-label {
